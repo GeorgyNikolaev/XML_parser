@@ -1,6 +1,3 @@
-from pathlib import Path
-
-
 def test_full_import_relations_and_idempotency(app_client, patient_filenames) -> None:
     from src.app.core.db import session_scope
     from src.app.core.models import Diagnosis, Parameter, Patient, Therapy
