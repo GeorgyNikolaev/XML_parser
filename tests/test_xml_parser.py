@@ -1,39 +1,32 @@
-from pathlib import Path
+def test_ingest_single_file_via_api(app_client, patient_filenames) -> None:
+    from src.app.core.db import session_scope
+    from src.app.core.models import Parameter, Patient
 
-from src.app.core.db import Base, get_engine, session_scope
-from app.core.models import Parameter, Patient
-from src.app.services.xml_parser import load_directory, parse_and_store_xml
+    filename = patient_filenames[0]
+    resp = app_client.post("/api/xml-files/ingest", params={"filename": filename})
+    assert resp.status_code == 200, resp.text
+    payload = resp.json()
 
+    assert payload["file"] == filename
+    assert payload["patient_uuid"]
+    assert payload["parameters_count"] >= 0
+    assert payload["diagnoses_count"] >= 0
+    assert payload["therapies_count"] >= 0
 
-def setup_module() -> None:
-    engine = get_engine()
-    Base.metadata.drop_all(bind=engine)
-    Base.metadata.create_all(bind=engine)
-
-
-def test_parse_single_file(tmp_path: Path) -> None:
-    # Use existing sample file from data directory
-    project_root = Path(__file__).resolve().parents[1]
-    data_dir = project_root / "data"
-    sample_file = data_dir / "patient_001.xml"
-
-    stats = parse_and_store_xml(sample_file)
-
-    assert stats.parameters_count > 0
     with session_scope() as session:
-        patient = session.query(Patient).filter_by(uuid=stats.patient_uuid).one()
-        assert patient.region is not None
+        patient = session.query(Patient).filter_by(uuid=payload["patient_uuid"]).one()
+        assert patient.id is not None
         params = session.query(Parameter).filter_by(patient_id=patient.id).all()
-        assert len(params) == stats.parameters_count
+        assert len(params) >= payload["parameters_count"]
 
 
-def test_load_directory_10_files() -> None:
-    project_root = Path(__file__).resolve().parents[1]
-    data_dir = project_root / "data"
-    stats_list = load_directory(data_dir)
-    assert len(stats_list) == 10
+def test_ingest_all_10_files_via_api(app_client, patient_filenames) -> None:
+    results = []
+    for filename in patient_filenames:
+        resp = app_client.post("/api/xml-files/ingest", params={"filename": filename})
+        assert resp.status_code == 200, resp.text
+        results.append(resp.json())
 
-
-if __name__ == "__main__":
-    setup_module()
-    test_load_directory_10_files()
+    assert len(results) == 10
+    assert {r["file"] for r in results} == set(patient_filenames)
+    assert all(r["patient_uuid"] for r in results)

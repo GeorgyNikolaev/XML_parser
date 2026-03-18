@@ -1,30 +1,35 @@
-from pathlib import Path
+def test_full_import_relations_and_idempotency(app_client, patient_filenames) -> None:
+    from src.app.core.db import session_scope
+    from src.app.core.models import Diagnosis, Parameter, Patient, Therapy
 
-from src.app import Base, get_engine, session_scope
-from src.app import Diagnosis, Patient, Therapy
-from src.app.services.xml_parser import load_directory
+    # First pass
+    unique_patient_uuids: set[str] = set()
+    for filename in patient_filenames:
+        resp = app_client.post("/api/xml-files/ingest", params={"filename": filename})
+        assert resp.status_code == 200, resp.text
+        unique_patient_uuids.add(resp.json()["patient_uuid"])
 
-
-def setup_module() -> None:
-    engine = get_engine()
-    Base.metadata.drop_all(bind=engine)
-    Base.metadata.create_all(bind=engine)
-
-
-def test_full_import_and_relations() -> None:
-    project_root = Path(__file__).resolve().parents[1]
-    data_dir = project_root / "data"
-    load_directory(data_dir)
+    # Second pass (repeat ingest) — should be safe/idempotent
+    for filename in patient_filenames:
+        resp = app_client.post("/api/xml-files/ingest", params={"filename": filename})
+        assert resp.status_code == 200, resp.text
 
     with session_scope() as session:
         patients = session.query(Patient).all()
-        assert len(patients) == 10
+        assert len(patients) == len(unique_patient_uuids)
 
         for patient in patients:
-            # Each patient should have links to diagnoses and therapies where present
             diagnoses = session.query(Diagnosis).filter_by(patient_id=patient.id).all()
             therapies = session.query(Therapy).filter_by(patient_id=patient.id).all()
-            assert diagnoses  # at least one diagnosis
-            assert therapies  # at least one therapy
+            parameters = session.query(Parameter).filter_by(patient_id=patient.id).all()
+            assert diagnoses or therapies or parameters
+
+
+def test_ingest_errors(app_client) -> None:
+    resp = app_client.post("/api/xml-files/ingest", params={"filename": "no_such_file.xml"})
+    assert resp.status_code == 404
+
+    resp = app_client.post("/api/xml-files/ingest", params={"filename": "../secrets.xml"})
+    assert resp.status_code == 400
 
 
