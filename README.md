@@ -68,7 +68,7 @@ Swagger UI доступен по `http://localhost:8000/docs#`.
 ### 1) Скачать проект
 
 ```bash
-git clone <YOUR_REPO_URL>
+git clone <https://github.com/GeorgyNikolaev/XML_parser>
 cd test_project
 ```
 
