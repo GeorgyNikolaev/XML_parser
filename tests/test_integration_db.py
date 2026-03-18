@@ -1,3 +1,6 @@
+from pathlib import Path
+
+
 def test_full_import_relations_and_idempotency(app_client, patient_filenames) -> None:
     from src.app.core.db import session_scope
     from src.app.core.models import Diagnosis, Parameter, Patient, Therapy
@@ -26,10 +29,18 @@ def test_full_import_relations_and_idempotency(app_client, patient_filenames) ->
 
 
 def test_ingest_errors(app_client) -> None:
+    # Несуществующий файл
     resp = app_client.post("/api/xml-files/ingest", params={"filename": "no_such_file.xml"})
     assert resp.status_code == 404
 
+    # Попытка обхода файловой системы
     resp = app_client.post("/api/xml-files/ingest", params={"filename": "../secrets.xml"})
     assert resp.status_code == 400
 
+    # Пустой filename
+    resp = app_client.post("/api/xml-files/ingest", params={"filename": ""})
+    assert resp.status_code == 400
 
+    # Некорректный формат имени
+    resp = app_client.post("/api/xml-files/ingest", params={"filename": "invalid?.xml"})
+    assert resp.status_code == 400
