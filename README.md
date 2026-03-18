@@ -68,8 +68,8 @@ Swagger UI доступен по `http://localhost:8000/docs#`.
 ### 1) Скачать проект
 
 ```bash
-git clone <https://github.com/GeorgyNikolaev/XML_parser>
-cd test_project
+git clone https://github.com/GeorgyNikolaev/XML_parser
+cd XML_parser
 ```
 
 ### 2) Поднять PostgreSQL (Docker Compose)
