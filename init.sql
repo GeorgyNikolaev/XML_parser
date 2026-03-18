@@ -1,0 +1,2 @@
+CREATE DATABASE medical;
+GRANT ALL PRIVILEGES ON DATABASE medical TO postgres;

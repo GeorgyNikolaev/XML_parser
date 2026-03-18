@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PatientDocument>
+  <header>
+    <docId>DOC-002</docId>
+    <createdAt>2024-01-16T14:20:00</createdAt>
+    <source>МИС СДС</source>
+  </header>
+
+  <patient>
+    <uuid>550e8400-e29b-41d4-a716-446655440002</uuid>
+    <identifiers>
+      <identifier type="SNILS">234-567-890 02</identifier>
+      <identifier type="POLIS">2345678901234567</identifier>
+    </identifiers>
+    <demographics>
+      <birthDate>1955-07-10</birthDate>
+      <gender>Ж</gender>
+      <region>Свердловская область</region>
+    </demographics>
+  </patient>
+
+  <parameters>
+    <parameter fieldId="1" name="Возраст" type="INT">69</parameter>
+    <parameter fieldId="2" name="Пол" type="OPTION">Ж</parameter>
+    <parameter fieldId="3" name="Рост" type="DECIMAL">162</parameter>
+    <parameter fieldId="4" name="Вес" type="DECIMAL">78</parameter>
+    <parameter fieldId="6" name="Систолическое АД" type="INT">130</parameter>
+    <parameter fieldId="7" name="Диастолическое АД" type="INT">85</parameter>
+    <parameter fieldId="8" name="Пульс" type="INT">88</parameter>
+  </parameters>
+
+  <epicrisis>
+    <examination>Осмотр: женщина 69 лет, рост 162 см, вес 78 кг, ИМТ 29.7 кг/м2. При аускультации сердца тоны приглушены, ритм неправильный, частота сердечных сокращений 88 в минуту. АД 130/85 мм рт.ст. В легких дыхание ослаблено в нижних отделах. Печень не увеличена. Отеки голеней умеренные. Общий холестерин 7.2 ммоль/л.</examination>
+    <anamnesis>Анамнез: в течение 5 лет беспокоит одышка при физической нагрузке, отеки к вечеру. Перенесла инфаркт миокарда передней стенки в 2019 году. Коронарное шунтирование в 2020 году. Хроническая сердечная недостаточность II функциональный класс. Сахарный диабет 2 типа. Гипотиреоз.</anamnesis>
+    <recommendations>Рекомендации: продолжить прием бисопролола 5 мг, диуретик торасемид 10 мг утром, иАПФ рамиприл 5 мг. Ограничить потребление жидкости до 1.5 л/сут. Контроль веса ежедневно. Прием статинов, сахароснижающих препаратов.</recommendations>
+  </epicrisis>
+
+  <diagnosis>
+    <nosology id="3" name="Хроническая сердечная недостаточность" present="true">
+      <stage>2</stage>
+      <risk>ВЫСОКИЙ</risk>
+    </nosology>
+    <nosology id="1" name="Артериальная гипертензия" present="true">
+      <stage>2</stage>
+      <risk>УМЕРЕННЫЙ</risk>
+    </nosology>
+  </diagnosis>
+
+  <therapies>
+    <drug name="Бисопролол" dose="5мг" frequency="1 раз в сутки"/>
+    <drug name="Торасемид" dose="10мг" frequency="1 раз в сутки"/>
+    <drug name="Рамиприл" dose="5мг" frequency="1 раз в сутки"/>
+  </therapies>
+</PatientDocument>

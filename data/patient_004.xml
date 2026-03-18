@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PatientDocument>
+  <header>
+    <docId>DOC-004</docId>
+    <createdAt>2024-03-15T11:30:00</createdAt>
+    <source>МИС ВИМИС</source>
+  </header>
+
+  <patient>
+    <uuid>550e8400-e29b-41d4-a716-446655440003</uuid>
+    <identifiers>
+      <identifier type="SNILS">345-678-901 03</identifier>
+      <identifier type="POLIS">3456789012345678</identifier>
+    </identifiers>
+    <demographics>
+      <birthDate>1975-11-05</birthDate>
+      <gender>М</gender>
+      <region>Краснодарский край</region>
+    </demographics>
+  </patient>
+
+  <parameters>
+    <parameter fieldId="1" name="Возраст" type="INT">49</parameter>
+    <parameter fieldId="2" name="Пол" type="OPTION">М</parameter>
+    <parameter fieldId="3" name="Рост" type="DECIMAL">180</parameter>
+    <parameter fieldId="4" name="Вес" type="DECIMAL">92</parameter>
+    <parameter fieldId="8" name="Пульс" type="INT">70</parameter>
+    <parameter fieldId="9" name="Общий холестерин" type="DECIMAL">6.8</parameter>
+    <parameter fieldId="10" name="СС события" type="OPTION">Нет</parameter>
+  </parameters>
+
+  <epicrisis>
+    <examination>Осмотр: мужчина 49 лет, рост 180 см, вес 92 кг. ЧСС 70 в минуту, АД 130/85 мм рт.ст. В анамнезе перенесенный ОКС в 2023 году, стентирование правой коронарной артерии. Курит с 20 лет, бросил год назад. Сахарный диабет 2 типа.</examination>
+    <anamnesis>Анамнез: после перенесенного ОКС регулярно принимает аспирин, статины, бета-блокатор. Уровень холестерина 6.8 ммоль/л. Глюкоза натощак 7.2 ммоль/л. Гликированный гемоглобин 6.8%. Отец умер от инфаркта в 55 лет.</anamnesis>
+    <recommendations>Рекомендации: продолжить прием аспирина 100 мг, аторвастатин 40 мг, метопролол 50 мг. Контроль холестерина, глюкозы, АД. Отказ от курения. Диета при сахарном диабете.</recommendations>
+  </epicrisis>
+
+  <diagnosis>
+    <nosology id="4" name="Ишемическая болезнь сердца" present="true">
+      <stage>1</stage>
+      <risk>ВЫСОКИЙ</risk>
+    </nosology>
+    <nosology id="5" name="Дислипидемия" present="true">
+      <stage>1</stage>
+      <risk>ВЫСОКИЙ</risk>
+    </nosology>
+  </diagnosis>
+
+  <therapies>
+    <drug name="Аспирин" dose="100мг" frequency="1 раз в сутки"/>
+    <drug name="Аторвастатин" dose="40мг" frequency="1 раз в сутки"/>
+    <drug name="Метопролол" dose="50мг" frequency="2 раза в сутки"/>
+  </therapies>
+</PatientDocument>

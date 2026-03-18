@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PatientDocument>
+  <header>
+    <docId>DOC-009</docId>
+    <createdAt>2024-03-12T14:00:00</createdAt>
+    <source>МИС Quasar</source>
+  </header>
+
+  <patient>
+    <uuid>550e8400-e29b-41d4-a716-446655440009</uuid>
+    <identifiers>
+      <identifier type="SNILS">890-123-456 09</identifier>
+      <identifier type="POLIS">8901234567890123</identifier>
+    </identifiers>
+    <demographics>
+      <birthDate>1970-06-20</birthDate>
+      <gender>М</gender>
+      <region>Самарская область</region>
+    </demographics>
+  </patient>
+
+  <parameters>
+    <parameter fieldId="1" name="Возраст" type="INT">54</parameter>
+    <parameter fieldId="2" name="Пол" type="OPTION">М</parameter>
+    <parameter fieldId="3" name="Рост" type="DECIMAL">175</parameter>
+    <parameter fieldId="4" name="Вес" type="DECIMAL">82</parameter>
+  </parameters>
+
+  <epicrisis>
+    <examination>При осмотре: мужчина 54 года, рост 175 см, вес 82 кг. ЧСС 74 в минуту, АД 130/80 мм рт.ст. Дыхание везикулярное. Кожные покровы обычной окраски.</examination>
+    <anamnesis>Анамнез: перенесенный гипертонический криз 1 год назад. Не курит. В анамнезе травма головы 10 лет назад. Пью кофе 2-3 чашки в день.</anamnesis>
+    <recommendations>Рекомендации: мониторинг АД в течение недели. Диета с ограничением кофе. Питьевой режим 2 литра воды в день. При повышении АД - консультация кардиолога.</recommendations>
+  </epicrisis>
+
+  <diagnosis>
+    <nosology id="" name="" present="false"/>
+  </diagnosis>
+
+  <therapies/>
+</PatientDocument>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PatientDocument>
+  <header>
+    <docId>DOC-003</docId>
+    <createdAt>2024-02-01T09:15:00</createdAt>
+    <source>МИС ВИМИС</source>
+  </header>
+
+  <patient>
+    <uuid>550e8400-e29b-41d4-a716-446655440003</uuid>
+    <identifiers>
+      <identifier type="SNILS">345-678-901 03</identifier>
+      <identifier type="POLIS">3456789012345678</identifier>
+    </identifiers>
+    <demographics>
+      <birthDate>1975-11-05</birthDate>
+      <gender>М</gender>
+      <region>Краснодарский край</region>
+    </demographics>
+  </patient>
+
+  <parameters>
+    <parameter fieldId="1" name="Возраст" type="INT">49</parameter>
+    <parameter fieldId="2" name="Пол" type="OPTION">М</parameter>
+    <parameter fieldId="3" name="Рост" type="DECIMAL">180</parameter>
+    <parameter fieldId="4" name="Вес" type="DECIMAL">95</parameter>
+    <parameter fieldId="6" name="Систолическое АД" type="INT">125</parameter>
+    <parameter fieldId="7" name="Диастолическое АД" type="INT">80</parameter>
+  </parameters>
+
+  <epicrisis>
+    <examination>При осмотре: мужчина 49 лет, рост 180 см, вес 95 кг, ИМТ 29.3 кг/м2. Кожные покровы чистые. ЧСС 68 в минуту, АД 125/80 мм рт.ст. Дыхание везикулярное. Не курит. Общий холестерин 5.2 ммоль/л.</examination>
+    <anamnesis>Анамнез: здоров, хронических заболеваний не выявлено. Наследственность не отягощена. Аллергии отрицает. Сопутствующих заболеваний нет.</anamnesis>
+    <recommendations>Рекомендации: поддержание здорового образа жизни. Диета с ограничением жиров. Физическая активность 150 минут в неделю. Контроль АД и холестерина 1 раз в год.</recommendations>
+  </epicrisis>
+
+  <diagnosis>
+    <nosology id="5" name="Дислипидемия" present="false"/>
+  </diagnosis>
+
+  <therapies/>
+</PatientDocument>

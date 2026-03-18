@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PatientDocument>
+  <header>
+    <docId>DOC-006</docId>
+    <createdAt>2024-02-20T13:10:00</createdAt>
+    <source>МИС Барс</source>
+  </header>
+
+  <patient>
+    <uuid>550e8400-e29b-41d4-a716-446655440006</uuid>
+    <identifiers>
+      <identifier type="SNILS">567-890-123 06</identifier>
+      <identifier type="POLIS">5678901234567890</identifier>
+    </identifiers>
+    <demographics>
+      <birthDate>1948-09-30</birthDate>
+      <gender>М</gender>
+      <region>Санкт-Петербург</region>
+    </demographics>
+  </patient>
+
+  <parameters>
+    <parameter fieldId="1" name="Возраст" type="INT">75</parameter>
+    <parameter fieldId="2" name="Пол" type="OPTION">М</parameter>
+    <parameter fieldId="3" name="Рост" type="DECIMAL">170</parameter>
+    <parameter fieldId="4" name="Вес" type="DECIMAL">80</parameter>
+    <parameter fieldId="5" name="ИМТ" type="DECIMAL">27.7</parameter>
+    <parameter fieldId="6" name="Систолическое АД" type="INT">135</parameter>
+    <parameter fieldId="7" name="Диастолическое АД" type="INT">80</parameter>
+    <parameter fieldId="9" name="Общий холестерин" type="DECIMAL">5.0</parameter>
+    <parameter fieldId="10" name="СС события" type="OPTION">Перенесенный ИМ</parameter>
+  </parameters>
+
+  <epicrisis>
+    <examination>При осмотре: мужчина 75 лет, рост 170 см, вес 80 кг. ЧСС 64 в минуту, ритм правильный, АД 135/80 мм рт.ст. Дыхание везикулярное. Хрипов нет. Печень не увеличена. Отеков нет.</examination>
+    <anamnesis>Анамнез: перенесенный инфаркт миокарда в 2015 году, стентирование передней нисходящей артерии. Ишемическая болезнь сердца, стенокардия напряжения II функциональный класс. Хроническая сердечная недостаточность I функциональный класс. Гипертоническая болезнь. Хроническая болезнь почек 2 стадии, СКФ 65 мл/мин/1.73м2. Креатинин 110 мкмоль/л. Курить бросил 10 лет назад.</anamnesis>
+    <recommendations>Рекомендации: продолжить прием аспирина, клопидогреля, статина, бета-блокатора. Контроль креатинина и СКФ 1 раз в 3 месяца. Ограничение белка до 0.8 г/кг/сут. Регулярная физическая активность.</recommendations>
+  </epicrisis>
+
+  <diagnosis>
+    <nosology id="4" name="Ишемическая болезнь сердца" present="true">
+      <stage>2</stage>
+      <risk>ОЧЕНЬ ВЫСОКИЙ</risk>
+    </nosology>
+    <nosology id="3" name="Хроническая сердечная недостаточность" present="true">
+      <stage>1</stage>
+      <risk>УМЕРЕННЫЙ</risk>
+    </nosology>
+    <nosology id="1" name="Артериальная гипертензия" present="true">
+      <stage>3</stage>
+      <risk>ОЧЕНЬ ВЫСОКИЙ</risk>
+    </nosology>
+  </diagnosis>
+
+  <therapies>
+    <drug name="Аспирин" dose="100мг" frequency="1 раз в сутки"/>
+    <drug name="Клопидогрель" dose="75мг" frequency="1 раз в сутки"/>
+    <drug name="Розувастатин" dose="20мг" frequency="1 раз в сутки"/>
+    <drug name="Метопролол" dose="25мг" frequency="2 раза в сутки"/>
+  </therapies>
+</PatientDocument>

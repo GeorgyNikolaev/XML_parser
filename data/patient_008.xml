@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PatientDocument>
+  <header>
+    <docId>DOC-008</docId>
+    <createdAt>2024-03-05T15:30:00</createdAt>
+    <source>МИС ВИМИС</source>
+  </header>
+
+  <patient>
+    <uuid>550e8400-e29b-41d4-a716-446655440008</uuid>
+    <identifiers>
+      <identifier type="SNILS">789-012-345 08</identifier>
+      <identifier type="POLIS">7890123456789012</identifier>
+    </identifiers>
+    <demographics>
+      <birthDate>1962-08-12</birthDate>
+      <gender>М</gender>
+      <region>Ростовская область</region>
+    </demographics>
+  </patient>
+
+  <parameters>
+    <parameter fieldId="1" name="Возраст" type="INT">62</parameter>
+    <parameter fieldId="2" name="Пол" type="OPTION">М</parameter>
+    <parameter fieldId="3" name="Рост" type="DECIMAL">178</parameter>
+    <parameter fieldId="4" name="Вес" type="DECIMAL">100</parameter>
+    <parameter fieldId="6" name="Систолическое АД" type="INT">150</parameter>
+    <parameter fieldId="7" name="Диастолическое АД" type="INT">95</parameter>
+    <parameter fieldId="8" name="Пульс" type="INT">76</parameter>
+    <parameter fieldId="9" name="Общий холестерин" type="DECIMAL">7.5</parameter>
+    <parameter fieldId="10" name="СС события" type="OPTION">Нет</parameter>
+  </parameters>
+
+  <epicrisis>
+    <examination>При осмотре: мужчина 62 лет, рост 178 см, вес 100 кг, ИМТ 31.6 кг/м2. ЧСС 76 в минуту, АД 150/95 мм рт.ст. Телосложение гиперстеническое. Кожные покровы гиперемированы. Курит в течение 35 лет, по 20 сигарет в день.</examination>
+    <anamnesis>Анамнез: страдает артериальной гипертензией 15 лет, сахарным диабетом 2 типа 8 лет. Уровень холестерина 7.5 ммоль/л, глюкоза натощак 8.5 ммоль/л, гликированный гемоглобин 7.5%. Ожирение 2 степени. Атеросклероз сосудов нижних конечностей. Аллергия на сульфаниламиды.</anamnesis>
+    <recommendations>Рекомендации: интенсифицировать сахароснижающую терапию. Назначить статины в высокой дозе. Антигипертензивная терапия: комбинация ингибитора АПФ и диуретика. Обязательное снижение веса. Отказ от курения. Диета при диабете и гиперлипидемии.</recommendations>
+  </epicrisis>
+
+  <diagnosis>
+    <nosology id="1" name="Артериальная гипертензия" present="true">
+      <stage>3</stage>
+      <risk>ОЧЕНЬ ВЫСОКИЙ</risk>
+    </nosology>
+    <nosology id="5" name="Дислипидемия" present="true">
+      <stage>2</stage>
+      <risk>ОЧЕНЬ ВЫСОКИЙ</risk>
+    </nosology>
+  </diagnosis>
+
+  <therapies>
+    <drug name="Метформин" dose="1000мг" frequency="2 раза в сутки"/>
+    <drug name="Аторвастатин" dose="40мг" frequency="1 раз в сутки"/>
+    <drug name="Лизиноприл" dose="10мг" frequency="1 раз в сутки"/>
+    <drug name="Индапамид" dose="2.5мг" frequency="1 раз в сутки"/>
+  </therapies>
+</PatientDocument>

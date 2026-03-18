@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PatientDocument>
+  <header>
+    <docId>DOC-010</docId>
+    <createdAt>2024-03-18T16:45:00</createdAt>
+    <source>МИС Барс</source>
+  </header>
+
+  <patient>
+    <uuid>550e8400-e29b-41d4-a716-446655440007</uuid>
+    <identifiers>
+      <identifier type="SNILS">678-901-234 07</identifier>
+      <identifier type="POLIS">6789012345678901</identifier>
+    </identifiers>
+    <demographics>
+      <birthDate>1980-01-25</birthDate>
+      <gender>Ж</gender>
+      <region>Новосибирская область</region>
+    </demographics>
+  </patient>
+
+  <parameters>
+    <parameter fieldId="1" name="Возраст" type="INT">44</parameter>
+    <parameter fieldId="2" name="Пол" type="OPTION">Ж</parameter>
+    <parameter fieldId="3" name="Рост" type="DECIMAL">170</parameter>
+    <parameter fieldId="4" name="Вес" type="DECIMAL">67</parameter>
+  </parameters>
+
+  <epicrisis>
+    <examination>Осмотр: женщина 44 года, рост 170 см, вес 67 кг. ЧСС 66 в минуту, АД 118/75 мм рт.ст. В легких дыхание везикулярное. Сердце тонов чистые. Аппетит нормальный. Стул регулярный.</examination>
+    <anamnesis>Анамнез: регулярные профилактические осмотры, хронических заболеваний нет. Менструальный цикл 28-30 дней. Беременностей нет. Менопауза не наступила. Остеохондроз поясничного отдела позвоночника. Ревматоидный артрит в анамнезе 15 лет назад.</anamnesis>
+    <recommendations>Рекомендации: контроль АД каждые 6 месяцев. При появлении симптомов обратиться к врачу. Дополнительные исследования: ЭКГ, общий анализ крови, биохимия крови, анализ мочи.</recommendations>
+  </epicrisis>
+
+  <diagnosis>
+    <nosology id="" name="" present="false"/>
+  </diagnosis>
+
+  <therapies/>
+</PatientDocument>

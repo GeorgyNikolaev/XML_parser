@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PatientDocument>
+  <header>
+    <docId>DOC-001</docId>
+    <createdAt>2024-01-15T10:30:00</createdAt>
+    <source>МИС Барс</source>
+  </header>
+
+  <patient>
+    <uuid>550e8400-e29b-41d4-a716-446655440001</uuid>
+    <identifiers>
+      <identifier type="SNILS">123-456-789 01</identifier>
+      <identifier type="POLIS">1234567890123456</identifier>
+    </identifiers>
+    <demographics>
+      <birthDate>1959-03-22</birthDate>
+      <gender>М</gender>
+      <region>Московская область</region>
+    </demographics>
+  </patient>
+
+  <parameters>
+    <parameter fieldId="1" name="Возраст" type="INT">65</parameter>
+    <parameter fieldId="2" name="Пол" type="OPTION">М</parameter>
+    <parameter fieldId="3" name="Рост" type="DECIMAL">175</parameter>
+    <parameter fieldId="4" name="Вес" type="DECIMAL">85</parameter>
+    <parameter fieldId="5" name="ИМТ" type="DECIMAL">27.8</parameter>
+    <parameter fieldId="6" name="Систолическое АД" type="INT">145</parameter>
+    <parameter fieldId="7" name="Диастолическое АД" type="INT">95</parameter>
+    <parameter fieldId="8" name="Пульс" type="INT">72</parameter>
+    <parameter fieldId="9" name="Общий холестерин" type="DECIMAL">6.5</parameter>
+    <parameter fieldId="10" name="СС события" type="OPTION">Нет</parameter>
+  </parameters>
+
+  <epicrisis>
+    <examination>При осмотре: пациент мужского пола, 65 лет, телосложение гиперстеническое. Кожные покровы обычной окраски. Рост 175 см, вес 85 кг. ЧСС 72 в минуту, АД 145/95 мм рт.ст. Дыхание везикулярное, хрипов нет. Курит в течение 30 лет, по 15 сигарет в день.</examination>
+    <anamnesis>Анамнез: страдает артериальной гипертензией в течение 10 лет. Максимальное давление до 160/100 мм рт.ст. Регулярно принимает амлодипин 5 мг утром. Уровень общего холестерина 6.5 ммоль/л. Наследственность: отец умер от инфаркта миокарда в 60 лет. В анамнезе перенесенный инсульт в 2020 году. Злоупотребляет алкоголем. Аллергия на пенициллин в виде крапивницы.</anamnesis>
+    <recommendations>Рекомендации: продолжить прием амлодипина. Отказаться от курения. Ограничить потребление алкоголя. Контроль АД 2 раза в неделю. Диета с ограничением соли до 5 г/сут. Прием статинов.</recommendations>
+  </epicrisis>
+
+  <diagnosis>
+    <nosology id="1" name="Артериальная гипертензия" present="true">
+      <stage>2</stage>
+      <risk>ВЫСОКИЙ</risk>
+    </nosology>
+    <nosology id="5" name="Дислипидемия" present="true">
+      <stage>1</stage>
+      <risk>УМЕРЕННЫЙ</risk>
+    </nosology>
+  </diagnosis>
+
+  <therapies>
+    <drug name="Амлодипин" dose="5мг" frequency="1 раз в сутки"/>
+  </therapies>
+</PatientDocument>

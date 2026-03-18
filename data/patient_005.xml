@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PatientDocument>
+  <header>
+    <docId>DOC-005</docId>
+    <createdAt>2024-02-10T08:45:00</createdAt>
+    <source>МИС Quasar</source>
+  </header>
+
+  <patient>
+    <uuid>550e8400-e29b-41d4-a716-446655440005</uuid>
+    <identifiers>
+      <identifier type="SNILS">456-789-012 05</identifier>
+      <identifier type="POLIS">4567890123456789</identifier>
+    </identifiers>
+    <demographics>
+      <birthDate>1968-04-18</birthDate>
+      <gender>Ж</gender>
+      <region>Республика Татарстан</region>
+    </demographics>
+  </patient>
+
+  <parameters>
+    <parameter fieldId="1" name="Возраст" type="INT">56</parameter>
+    <parameter fieldId="2" name="Пол" type="OPTION">Ж</parameter>
+    <parameter fieldId="3" name="Рост" type="DECIMAL">165</parameter>
+    <parameter fieldId="4" name="Вес" type="DECIMAL">70</parameter>
+    <parameter fieldId="5" name="ИМТ" type="DECIMAL">25.7</parameter>
+    <parameter fieldId="6" name="Систолическое АД" type="INT">160</parameter>
+    <parameter fieldId="7" name="Диастолическое АД" type="INT">100</parameter>
+    <parameter fieldId="8" name="Пульс" type="INT">80</parameter>
+  </parameters>
+
+  <epicrisis>
+    <examination>При осмотре: женщина 56 лет, рост 165 см, вес 70 кг. ЧСС 80 в минуту, АД 160/100 мм рт.ст. Кожные покровы обычной окраски. Щитовидная железа не увеличена. Отеков нет.</examination>
+    <anamnesis>Анамнез: страдает артериальной гипертензией 3 года. Максимальное АД 180/110 мм рт.ст. Не курит. Аллергия на йод. Гипотиреоз, принимает L-тироксин 75 мкг. Миома матки.</anamnesis>
+    <recommendations>Рекомендации: назначить ингибитор АПФ эналаприл 10 мг 2 раза в сутки. Контроль АД ежедневно утром и вечером. Ограничение соли. Прием статинов.</recommendations>
+  </epicrisis>
+
+  <diagnosis>
+    <nosology id="1" name="Артериальная гипертензия" present="true">
+      <stage>2</stage>
+      <risk>УМЕРЕННЫЙ</risk>
+    </nosology>
+  </diagnosis>
+
+  <therapies>
+    <drug name="L-тироксин" dose="75мкг" frequency="1 раз в сутки"/>
+  </therapies>
+</PatientDocument>

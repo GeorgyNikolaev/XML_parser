@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PatientDocument>
+  <header>
+    <docId>DOC-007</docId>
+    <createdAt>2024-03-01T10:00:00</createdAt>
+    <source>МИС СДС</source>
+  </header>
+
+  <patient>
+    <uuid>550e8400-e29b-41d4-a716-446655440007</uuid>
+    <identifiers>
+      <identifier type="SNILS">678-901-234 07</identifier>
+      <identifier type="POLIS">6789012345678901</identifier>
+    </identifiers>
+    <demographics>
+      <birthDate>1980-01-25</birthDate>
+      <gender>Ж</gender>
+      <region>Новосибирская область</region>
+    </demographics>
+  </patient>
+
+  <parameters>
+    <parameter fieldId="1" name="Возраст" type="INT">44</parameter>
+    <parameter fieldId="2" name="Пол" type="OPTION">Ж</parameter>
+    <parameter fieldId="3" name="Рост" type="DECIMAL">170</parameter>
+    <parameter fieldId="4" name="Вес" type="DECIMAL">65</parameter>
+    <parameter fieldId="5" name="ИМТ" type="DECIMAL">22.5</parameter>
+    <parameter fieldId="6" name="Систолическое АД" type="INT">120</parameter>
+    <parameter fieldId="7" name="Диастолическое АД" type="INT">75</parameter>
+  </parameters>
+
+  <epicrisis>
+    <examination>При осмотре: женщина 44 лет, рост 170 см, вес 65 кг, ИМТ 22.5 кг/м2. ЧСС 68 в минуту, АД 120/75 мм рт.ст. Кожные покровы чистые. Щитовидная железа не увеличена. В легких дыхание везикулярное. Сердце без особенностей. Отеков нет.</examination>
+    <anamnesis>Анамнез: соматически здорова. Не курит. Аллергии отрицает. Наследственность: мать болеет гипертонией. Менструальный цикл регулярный. Гинекологических заболеваний не выявлено.</anamnesis>
+    <recommendations>Рекомендации: здоровый образ жизни. Регулярная физическая активность. Контроль АД 1 раз в 6 месяцев. При повышении АД - повторное обращение.</recommendations>
+  </epicrisis>
+
+  <diagnosis>
+    <nosology id="" name="" present="false"/>
+  </diagnosis>
+
+  <therapies/>
+</PatientDocument>
