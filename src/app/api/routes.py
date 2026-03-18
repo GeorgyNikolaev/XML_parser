@@ -1,11 +1,16 @@
 """API эндпоинты"""
+import re
+from pathlib import Path
+
 from fastapi import APIRouter, HTTPException, Query
 from loguru import logger
-from pathlib import Path
+
 from src.app.core.config import settings
 from src.app.services.xml_parser import ParsedFileStats, parse_and_store_xml
 
 router = APIRouter()
+
+_FILENAME_ALLOWED_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
 
 
 @router.post("/xml-files/ingest", response_model=dict)
@@ -18,6 +23,13 @@ def ingest_from_filename(
     Args:
         filename: имя файла (только безопасные символы)
     """
+    # Валидация формата имени файла (без спец. символов и разделителей путей)
+    if not filename or not _FILENAME_ALLOWED_RE.match(filename):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid filename: bad characters",
+        )
+
     data_dir = Path(settings.DATA_DIR).resolve()
 
     # Безопасно формируем путь к файлу

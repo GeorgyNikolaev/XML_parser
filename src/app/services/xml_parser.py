@@ -192,8 +192,8 @@ def parse_and_store_xml(file_path: Path) -> ParsedFileStats:
                     value_num=value_num
                 )
 
-                parameters.append(parameter)
                 session.add(parameter)
+            parameters.append(parameter)
 
         # epicrisis
         examination = root.findtext(".//epicrisis/examination") or ""
@@ -290,9 +290,9 @@ def parse_and_store_xml(file_path: Path) -> ParsedFileStats:
                     frequency=frequency,
                     created_at=created_at
                 )
+                session.add(therapy)
 
             therapies_count += 1
-            session.add(therapy)
 
         logger.info(
             "Parsed file {} (patient uuid={}, parameters={}, diagnoses={}, therapies={})",
