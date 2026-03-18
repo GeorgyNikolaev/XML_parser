@@ -2,14 +2,14 @@ def test_full_import_relations_and_idempotency(app_client, patient_filenames) ->
     from src.app.core.db import session_scope
     from src.app.core.models import Diagnosis, Parameter, Patient, Therapy
 
-    # First pass
+    # Первый тест
     unique_patient_uuids: set[str] = set()
     for filename in patient_filenames:
         resp = app_client.post("/api/xml-files/ingest", params={"filename": filename})
         assert resp.status_code == 200, resp.text
         unique_patient_uuids.add(resp.json()["patient_uuid"])
 
-    # Second pass (repeat ingest) — should be safe/idempotent
+    # Второй тест (повторное выполнение) — должен быть безопасным/идемпотентным
     for filename in patient_filenames:
         resp = app_client.post("/api/xml-files/ingest", params={"filename": filename})
         assert resp.status_code == 200, resp.text

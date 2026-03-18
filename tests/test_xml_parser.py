@@ -27,6 +27,6 @@ def test_ingest_all_10_files_via_api(app_client, patient_filenames) -> None:
         assert resp.status_code == 200, resp.text
         results.append(resp.json())
 
-    assert len(results) == 10
+    assert len(results) == len(patient_filenames)
     assert {r["file"] for r in results} == set(patient_filenames)
     assert all(r["patient_uuid"] for r in results)
